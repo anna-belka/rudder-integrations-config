@@ -1,8 +1,8 @@
 {
   "uiConfig": {
-    "name": "OAuth",
+    "name": "Amplitude MCP",
     "isOAuth": true,
-    "description": "Grant third-party access without sharing passwords",
+    "description": "Establish a connection to your Amplitude MCP server",
     "icon": "key",
     "recommended": true,
     "form": {
