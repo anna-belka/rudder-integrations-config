@@ -1,0 +1,11 @@
+{
+  "name": "DESTINATION_BRAZE_API_KEY",
+  "type": "braze",
+  "category": "destination",
+  "authenticationType": "api_key",
+  "config": {
+    "optionFields": ["dataCenter"],
+    "secretFields": ["restApiKey"],
+    "isMCP":true
+  }
+}

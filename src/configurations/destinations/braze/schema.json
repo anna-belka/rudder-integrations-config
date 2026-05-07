@@ -1,9 +1,12 @@
 {
   "configSchema": {
     "$schema": "http://json-schema.org/draft-07/schema#",
-    "required": ["dataCenter"],
     "type": "object",
     "properties": {
+      "rudderAccountId": {
+        "type": "string",
+        "pattern": "^.{1,100}$"
+      },
       "dataCenter": {
         "type": "string",
         "enum": [
@@ -1061,145 +1064,165 @@
       }
     },
     "additonalProperties": false,
+    "oneOf": [
+      {
+        "required": ["dataCenter"],
+        "not": { "required": ["rudderAccountId"] }
+      },
+      {
+        "required": ["rudderAccountId"],
+        "not": {
+          "anyOf": [
+            { "required": ["dataCenter"] },
+            { "required": ["restApiKey"] }
+          ]
+        }
+      }
+    ],
     "allOf": [
       {
         "if": {
-          "properties": {
-            "connectionMode": {
-              "type": "object",
-              "anyOf": [
-                {
-                  "required": ["web"],
-                  "properties": {
-                    "web": {
-                      "const": "cloud"
+          "allOf": [
+            {
+              "properties": {
+                "connectionMode": {
+                  "type": "object",
+                  "anyOf": [
+                    {
+                      "required": ["web"],
+                      "properties": {
+                        "web": {
+                          "const": "cloud"
+                        }
+                      }
+                    },
+                    {
+                      "required": ["ios"],
+                      "properties": {
+                        "ios": {
+                          "const": "cloud"
+                        }
+                      }
+                    },
+                    {
+                      "required": ["iosSwift"],
+                      "properties": {
+                        "iosSwift": {
+                          "const": "cloud"
+                        }
+                      }
+                    },
+                    {
+                      "required": ["android"],
+                      "properties": {
+                        "android": {
+                          "const": "cloud"
+                        }
+                      }
+                    },
+                    {
+                      "required": ["androidKotlin"],
+                      "properties": {
+                        "androidKotlin": {
+                          "const": "cloud"
+                        }
+                      }
+                    },
+                    {
+                      "required": ["unity"],
+                      "properties": {
+                        "unity": {
+                          "const": "cloud"
+                        }
+                      }
+                    },
+                    {
+                      "required": ["amp"],
+                      "properties": {
+                        "amp": {
+                          "const": "cloud"
+                        }
+                      }
+                    },
+                    {
+                      "required": ["reactnative"],
+                      "properties": {
+                        "reactnative": {
+                          "const": "cloud"
+                        }
+                      }
+                    },
+                    {
+                      "required": ["flutter"],
+                      "properties": {
+                        "flutter": {
+                          "const": "cloud"
+                        }
+                      }
+                    },
+                    {
+                      "required": ["cordova"],
+                      "properties": {
+                        "cordova": {
+                          "const": "cloud"
+                        }
+                      }
+                    },
+                    {
+                      "required": ["shopify"],
+                      "properties": {
+                        "shopify": {
+                          "const": "cloud"
+                        }
+                      }
+                    },
+                    {
+                      "required": ["web"],
+                      "properties": {
+                        "web": {
+                          "const": "hybrid"
+                        }
+                      }
+                    },
+                    {
+                      "required": ["ios"],
+                      "properties": {
+                        "ios": {
+                          "const": "hybrid"
+                        }
+                      }
+                    },
+                    {
+                      "required": ["iosSwift"],
+                      "properties": {
+                        "iosSwift": {
+                          "const": "hybrid"
+                        }
+                      }
+                    },
+                    {
+                      "required": ["android"],
+                      "properties": {
+                        "android": {
+                          "const": "hybrid"
+                        }
+                      }
+                    },
+                    {
+                      "required": ["androidKotlin"],
+                      "properties": {
+                        "androidKotlin": {
+                          "const": "hybrid"
+                        }
+                      }
                     }
-                  }
-                },
-                {
-                  "required": ["ios"],
-                  "properties": {
-                    "ios": {
-                      "const": "cloud"
-                    }
-                  }
-                },
-                {
-                  "required": ["iosSwift"],
-                  "properties": {
-                    "iosSwift": {
-                      "const": "cloud"
-                    }
-                  }
-                },
-                {
-                  "required": ["android"],
-                  "properties": {
-                    "android": {
-                      "const": "cloud"
-                    }
-                  }
-                },
-                {
-                  "required": ["androidKotlin"],
-                  "properties": {
-                    "androidKotlin": {
-                      "const": "cloud"
-                    }
-                  }
-                },
-                {
-                  "required": ["unity"],
-                  "properties": {
-                    "unity": {
-                      "const": "cloud"
-                    }
-                  }
-                },
-                {
-                  "required": ["amp"],
-                  "properties": {
-                    "amp": {
-                      "const": "cloud"
-                    }
-                  }
-                },
-                {
-                  "required": ["reactnative"],
-                  "properties": {
-                    "reactnative": {
-                      "const": "cloud"
-                    }
-                  }
-                },
-                {
-                  "required": ["flutter"],
-                  "properties": {
-                    "flutter": {
-                      "const": "cloud"
-                    }
-                  }
-                },
-                {
-                  "required": ["cordova"],
-                  "properties": {
-                    "cordova": {
-                      "const": "cloud"
-                    }
-                  }
-                },
-                {
-                  "required": ["shopify"],
-                  "properties": {
-                    "shopify": {
-                      "const": "cloud"
-                    }
-                  }
-                },
-                {
-                  "required": ["web"],
-                  "properties": {
-                    "web": {
-                      "const": "hybrid"
-                    }
-                  }
-                },
-                {
-                  "required": ["ios"],
-                  "properties": {
-                    "ios": {
-                      "const": "hybrid"
-                    }
-                  }
-                },
-                {
-                  "required": ["iosSwift"],
-                  "properties": {
-                    "iosSwift": {
-                      "const": "hybrid"
-                    }
-                  }
-                },
-                {
-                  "required": ["android"],
-                  "properties": {
-                    "android": {
-                      "const": "hybrid"
-                    }
-                  }
-                },
-                {
-                  "required": ["androidKotlin"],
-                  "properties": {
-                    "androidKotlin": {
-                      "const": "hybrid"
-                    }
-                  }
+                  ]
                 }
-              ]
-            }
-          },
-          "required": ["connectionMode"]
+              },
+              "required": ["connectionMode"]
+            },
+            { "not": { "required": ["rudderAccountId"] } }
+          ]
         },
         "then": {
           "properties": {

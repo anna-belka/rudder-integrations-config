@@ -13,6 +13,11 @@
                 "icon": "settings",
                 "fields": [
                   {
+                    "type": "accountManagementInput",
+                    "label": "Event delivery account",
+                    "configKey": "rudderAccountId"
+                  },
+                  {
                     "type": "checkbox",
                     "label": "Enable Platform-Specific App Identifier Keys",
                     "configKey": "usePlatformSpecificApiKeys",

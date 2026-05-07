@@ -2,6 +2,9 @@
   "name": "BRAZE",
   "displayName": "Braze",
   "config": {
+    "supportedAccountDefinitions": {
+      "rudderAccountId": ["DESTINATION_BRAZE_API_KEY"]
+    },
     "isAudienceSupported": true,
     "supportsVisualMapper": true,
     "transformAtV1": "router",
@@ -88,6 +91,7 @@
     },
     "destConfig": {
       "defaultConfig": [
+        "rudderAccountId",
         "appKey",
         "dataCenter",
         "restApiKey",
