@@ -1,0 +1,10 @@
+{
+  "name": "DESTINATION_AM_MCP_OAUTH",
+  "type": "am_mcp",
+  "category": "destination",
+  "authenticationType": "oauth",
+  "config": {
+    "optionFields": [],
+    "refreshOAuthToken": true
+  }
+}
