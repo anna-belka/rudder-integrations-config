@@ -1,0 +1,20 @@
+{
+  "uiConfig": {
+    "name": "Customer IO MCP",
+    "isOAuth": true,
+    "description": "Establish a connection to your Customer IO MCP server",
+    "icon": "key",
+    "recommended": true,
+    "form": {
+      "title": "Create account to connect",
+      "fields": [
+        {
+          "component": "textField",
+          "label": "Account name",
+          "placeholder": "e.g: Customer IO MCP OAuth dev",
+          "key": "name"
+        }
+      ]
+    }
+  }
+}

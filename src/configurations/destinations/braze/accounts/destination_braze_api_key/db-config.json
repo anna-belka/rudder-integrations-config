@@ -5,7 +5,6 @@
   "authenticationType": "api_key",
   "config": {
     "optionFields": ["dataCenter"],
-    "secretFields": ["restApiKey"],
-    "isMCP":true
+    "secretFields": ["restApiKey"]
   }
 }

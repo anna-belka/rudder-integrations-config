@@ -1,0 +1,10 @@
+{
+  "name": "DESTINATION_HS_MCP_OAUTH",
+  "type": "hs_mcp",
+  "category": "destination",
+  "authenticationType": "oauth",
+  "config": {
+    "optionFields": [],
+    "refreshOAuthToken": true
+  }
+}
