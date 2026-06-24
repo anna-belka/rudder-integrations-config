@@ -14,12 +14,12 @@
                 "fields": [
                   {
                     "type": "textInput",
-                    "label": "API Key",
+                    "label": "Destination Key",
                     "configKey": "apiKey",
                     "regex": "^(.{1,100})$",
-                    "regexErrorMessage": "Invalid API Key",
+                    "regexErrorMessage": "Invalid Destination Key",
                     "placeholder": "e.g. cXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX0",
-                    "note": "Your Survicate API Key for authentication. You can find it in your Survicate panel under Settings > Access Keys.",
+                    "note": "Your Survicate Destination Key, which you can find in Survicate - Integrations - RudderStack - Connect tab.",
                     "secret": true
                   }
                 ]
